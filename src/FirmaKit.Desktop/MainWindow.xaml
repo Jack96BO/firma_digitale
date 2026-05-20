@@ -1,0 +1,76 @@
+<Window x:Class="MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        mc:Ignorable="d"
+        Title="FirmaKit - FEA/QES" Height="780" Width="1200" MinWidth="960" MinHeight="680"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Padding="14" CornerRadius="10" Background="#FFF7F9FC" BorderBrush="#FFD6DFEA" BorderThickness="1">
+            <StackPanel>
+                <TextBlock FontSize="22" FontWeight="SemiBold" Text="Kit Firma Digitale: FEA e QES"/>
+                <TextBlock Margin="0,6,0,0" Foreground="#FF444F5A" TextWrapping="Wrap"
+                           Text="FEA: SPID + WebAuthn + certificato effimero. QES: redirect verso QTSP (es. Poste Italiane) per firma qualificata con HSM e timestamp."/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Header="1) Identita SPID" Margin="0,0,8,0">
+                <StackPanel Margin="10">
+                    <TextBlock TextWrapping="Wrap" Foreground="#FF44505A"
+                               Text="Avvia autenticazione SPID come broker OIDC/SAML configurato (es. Keycloak con IdP SPID)."/>
+                    <Button Name="BtnSpidLogin" Margin="0,10,0,0" Height="36" Content="Entra con SPID"/>
+                    <TextBlock Name="TxtSpidResult" Margin="0,10,0,0" Text="Non autenticato" Foreground="#FF4B5563" TextWrapping="Wrap"/>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Grid.Column="1" Header="2) Documento e tipo firma" Margin="8,0,0,0">
+                <StackPanel Margin="10">
+                    <DockPanel>
+                        <TextBox Name="TxtPdfPath" IsReadOnly="True" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <Button Name="BtnBrowsePdf" Width="130" Height="30" Content="Seleziona PDF"/>
+                    </DockPanel>
+                    <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                        <RadioButton Name="RdoFea" Content="FEA" IsChecked="True" Margin="0,0,20,0"/>
+                        <RadioButton Name="RdoQes" Content="QES"/>
+                    </StackPanel>
+                    <TextBlock Margin="0,8,0,0" Foreground="#FF4B5563" TextWrapping="Wrap"
+                               Text="Per QES il backend crea una transazione e redirige al QTSP. Per FEA il backend avvia challenge WebAuthn e traccia audit hash-chaining."/>
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+
+        <GroupBox Grid.Row="2" Header="3) Operazione" Margin="0,12,0,0">
+            <StackPanel Margin="10" Orientation="Horizontal">
+                <Button Name="BtnStartSign" Height="36" Width="230" Content="Avvia Firma"/>
+                <TextBlock Name="TxtOperationStatus" Margin="14,8,0,0" Foreground="#FF1F2937" Text="In attesa"/>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Grid.Row="3" Header="Browser Integrato (SPID/QTSP)" Margin="0,12,0,0">
+            <Grid Margin="8">
+                <wv2:WebView2 Name="Browser"/>
+            </Grid>
+        </GroupBox>
+
+        <Border Grid.Row="4" Margin="0,10,0,0" Padding="10" BorderBrush="#FFE4EAF1" BorderThickness="1" CornerRadius="8">
+            <TextBlock TextWrapping="Wrap" Foreground="#FF4B5563"
+                       Text="Nota normativa: FEA ha valore probatorio rafforzato (eIDAS art. 26). QES richiede certificato qualificato emesso da QTSP e firma su HSM qualificato (eIDAS art. 24, 27, 42)."/>
+        </Border>
+    </Grid>
+</Window>

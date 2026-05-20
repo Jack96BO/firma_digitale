@@ -1,0 +1,12 @@
+bin/
+obj/
+.vscode/
+*.user
+*.suo
+*.db
+__pycache__/
+*.pyc
+.venv/
+.env
+backend/.pytest_cache/
+backend/.mypy_cache/
